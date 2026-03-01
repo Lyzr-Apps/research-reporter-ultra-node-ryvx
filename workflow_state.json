@@ -1,0 +1,87 @@
+{
+  "app_name": "Market Research Assistant for Student Entrepreneurs",
+  "agents": {
+    "academic_research_agent": {
+      "agent_id": "69a4b22c0f3d473c975728e0",
+      "name": "Academic Research Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_tools": true,
+      "tools": ["ARXIV__SEARCH_PAPERS", "ARXIV__GET_PAPER_METADATA"],
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false,
+      "response_schema_file": "response_schemas/academic_research_agent_response.json"
+    },
+    "web_research_agent": {
+      "agent_id": "69a4b21b458020b954058c03",
+      "name": "Web Research Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_tools": false,
+      "tools": [],
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false,
+      "response_schema_file": "response_schemas/web_research_agent_response.json"
+    },
+    "research_coordinator": {
+      "agent_id": "69a4b24cf82dad1b23441666",
+      "name": "Research Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_tools": false,
+      "tools": [],
+      "managed_agents": [
+        "69a4b22c0f3d473c975728e0",
+        "69a4b21b458020b954058c03"
+      ],
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false,
+      "response_schema_file": "response_schemas/research_coordinator_response.json"
+    },
+    "report_generator_agent": {
+      "agent_id": "69a4b24d2d3c68d5452d5b26",
+      "name": "Report Generator Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "has_tools": false,
+      "tools": [],
+      "file_output": true,
+      "image_output": false,
+      "voice_output": false,
+      "response_schema_file": "response_schemas/report_generator_agent_response.json"
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Research Query", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Research Coordinator", "nodeCategory": "agent", "agent_id": "69a4b24cf82dad1b23441666"},
+      {"id": "academic_agent", "type": "Agent", "label": "Academic Research Agent", "nodeCategory": "agent", "agent_id": "69a4b22c0f3d473c975728e0"},
+      {"id": "web_agent", "type": "Agent", "label": "Web Research Agent", "nodeCategory": "agent", "agent_id": "69a4b21b458020b954058c03"},
+      {"id": "report_agent", "type": "Agent", "label": "Report Generator Agent", "nodeCategory": "agent", "agent_id": "69a4b24d2d3c68d5452d5b26"},
+      {"id": "output_node", "type": "Output", "label": "Research Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "academic_agent"},
+      {"source": "manager_agent", "target": "web_agent"},
+      {"source": "manager_agent", "target": "output_node"},
+      {"source": "input_node", "target": "report_agent"},
+      {"source": "report_agent", "target": "output_node"}
+    ]
+  }
+}

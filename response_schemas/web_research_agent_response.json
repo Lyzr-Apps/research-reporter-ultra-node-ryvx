@@ -1,0 +1,34 @@
+{
+  "agent_name": "Web Research Agent",
+  "agent_id": "69a4b21b458020b954058c03",
+  "description": "Searches the internet for market size data, competitor information, technology trends, and industry reports relevant to the query",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "response_schema": {
+    "competitors": [
+      {
+        "name": "string",
+        "description": "string",
+        "strengths": ["string"],
+        "weaknesses": ["string"],
+        "market_position": "string"
+      }
+    ],
+    "market_size": {
+      "current_value": "string",
+      "projected_value": "string",
+      "growth_rate": "string",
+      "sources": ["string"]
+    },
+    "trends": [
+      {
+        "trend_name": "string",
+        "description": "string",
+        "impact": "string"
+      }
+    ],
+    "opportunities": ["string"],
+    "summary": "string"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "69a4b24d2d3c68d5452d5b26",
+  "description": "Synthesizes organized research notes into investor-ready executive summary reports with competitor analysis, market sizing, trend charts descriptions, and actionable recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": true,
+  "response_schema": {
+    "report_title": "string",
+    "executive_summary": "string",
+    "competitor_landscape": {
+      "overview": "string",
+      "competitors": [
+        {
+          "name": "string",
+          "market_position": "string",
+          "key_strength": "string",
+          "key_weakness": "string"
+        }
+      ],
+      "competitive_gaps": ["string"]
+    },
+    "market_sizing": {
+      "tam": "string",
+      "sam": "string",
+      "som": "string",
+      "growth_rate": "string",
+      "key_drivers": ["string"]
+    },
+    "trend_analysis": [
+      {
+        "trend": "string",
+        "description": "string",
+        "business_impact": "string"
+      }
+    ],
+    "recommendations": [
+      {
+        "recommendation": "string",
+        "rationale": "string",
+        "priority": "string"
+      }
+    ],
+    "sources": ["string"]
+  }
+}

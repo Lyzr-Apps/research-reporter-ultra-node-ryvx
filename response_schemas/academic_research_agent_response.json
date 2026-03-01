@@ -1,0 +1,30 @@
+{
+  "agent_name": "Academic Research Agent",
+  "agent_id": "69a4b22c0f3d473c975728e0",
+  "description": "Searches ARXIV for relevant academic papers, extracts key findings, methodologies, and data points related to the research query",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "response_schema": {
+    "papers": [
+      {
+        "title": "string",
+        "authors": "string",
+        "year": "string",
+        "summary": "string",
+        "key_findings": ["string"],
+        "relevance": "string",
+        "category": "string"
+      }
+    ],
+    "trends_identified": ["string"],
+    "data_points": [
+      {
+        "metric": "string",
+        "value": "string",
+        "source": "string"
+      }
+    ],
+    "summary": "string"
+  }
+}

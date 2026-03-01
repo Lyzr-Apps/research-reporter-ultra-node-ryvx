@@ -1,0 +1,47 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "69a4b24cf82dad1b23441666",
+  "description": "Coordinates academic and web research sub-agents, aggregates and structures findings into organized research notes with categorized insights",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "response_schema": {
+    "topic": "string",
+    "competitors": [
+      {
+        "name": "string",
+        "description": "string",
+        "strengths": ["string"],
+        "weaknesses": ["string"],
+        "market_position": "string",
+        "source": "string"
+      }
+    ],
+    "market_size": {
+      "current_value": "string",
+      "projected_value": "string",
+      "growth_rate": "string",
+      "key_stats": ["string"],
+      "sources": ["string"]
+    },
+    "trends": [
+      {
+        "trend_name": "string",
+        "description": "string",
+        "impact": "string",
+        "source": "string"
+      }
+    ],
+    "academic_sources": [
+      {
+        "title": "string",
+        "authors": "string",
+        "year": "string",
+        "key_findings": ["string"],
+        "relevance": "string"
+      }
+    ],
+    "opportunities": ["string"],
+    "summary": "string"
+  }
+}
